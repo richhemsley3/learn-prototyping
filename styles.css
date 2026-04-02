@@ -1,0 +1,321 @@
+/* ============================================
+   Design Tokens — subset of Design System Labs
+   Source: /tokens/colors.css, spacing.css, typography.css
+   ============================================ */
+
+:root {
+  /* --- Colors: Interactive --- */
+  --sds-interactive-primary: #013D5B;
+  --sds-interactive-primary-hover: #012D44;
+  --sds-interactive-primary-active: #01212F;
+  --sds-interactive-primary-subtle: #E8F4F8;
+
+  /* --- Colors: Backgrounds --- */
+  --sds-bg-page: #FFFFFF;
+  --sds-bg-surface: #FAF8F5;
+  --sds-bg-card: #FFFFFF;
+  --sds-bg-subtle: #F4F1EB;
+
+  /* --- Colors: Text --- */
+  --sds-text-primary: #1C1710;
+  --sds-text-secondary: #6B6054;
+  --sds-text-tertiary: #857A6E;
+  --sds-text-disabled: #C4BDB4;
+  --sds-text-on-primary: #FFFFFF;
+  --sds-text-link: #013D5B;
+
+  /* --- Colors: Border --- */
+  --sds-border-default: #D9D2C7;
+  --sds-border-subtle: #E5DFD6;
+  --sds-border-strong: #CCC4B8;
+  --sds-border-focus: #013D5B;
+
+  /* --- Colors: Status --- */
+  --sds-color-green-025: #F4FAEB;
+  --sds-color-green-400: #4E8A1E;
+  --sds-color-green-500: #3D6F15;
+  --sds-color-yellow-025: #FCF9D9;
+  --sds-color-yellow-450: #966E00;
+  --sds-color-red-050: #FFECEB;
+  --sds-color-red-450: #C4341C;
+
+  /* --- Spacing --- */
+  --sds-space-0: 0px;
+  --sds-space-050: 2px;
+  --sds-space-100: 4px;
+  --sds-space-150: 6px;
+  --sds-space-200: 8px;
+  --sds-space-250: 10px;
+  --sds-space-300: 12px;
+  --sds-space-400: 16px;
+  --sds-space-500: 20px;
+  --sds-space-600: 24px;
+  --sds-space-800: 32px;
+  --sds-space-1000: 40px;
+  --sds-space-1200: 48px;
+  --sds-space-1600: 64px;
+
+  /* --- Typography --- */
+  --sds-font-sans: 'Proxima Nova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sds-type-display: 28px;
+  --sds-type-heading: 22px;
+  --sds-type-subheading: 16px;
+  --sds-type-title: 15px;
+  --sds-type-body: 14px;
+  --sds-type-label: 13px;
+  --sds-type-caption: 12px;
+  --sds-type-overline: 11px;
+
+  /* --- Font Weights --- */
+  --sds-weight-light: 300;
+  --sds-weight-regular: 400;
+  --sds-weight-medium: 500;
+  --sds-weight-semibold: 600;
+  --sds-weight-bold: 700;
+
+  /* --- Line Heights --- */
+  --sds-leading-tight: 1.2;
+  --sds-leading-snug: 1.35;
+  --sds-leading-normal: 1.5;
+  --sds-leading-relaxed: 1.6;
+
+  /* --- Radius --- */
+  --sds-radius-sm: 6px;
+  --sds-radius-md: 8px;
+  --sds-radius-lg: 12px;
+  --sds-radius-full: 9999px;
+
+  /* --- Motion --- */
+  --sds-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --sds-duration-fast: 150ms;
+  --sds-duration-normal: 250ms;
+}
+
+
+/* ============================================
+   Reset
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sds-font-sans);
+  font-size: var(--sds-type-body);
+  line-height: var(--sds-leading-normal);
+  color: var(--sds-text-primary);
+  background: #F0EDEA;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--sds-space-600);
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ============================================
+   Phone Frame
+   ============================================ */
+
+.phone-frame {
+  width: 375px;
+  height: 812px;
+  max-height: calc(100vh - var(--sds-space-1200));
+  background: var(--sds-bg-page);
+  border-radius: 40px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scale down phone frame on shorter viewports */
+@media (max-height: 700px) {
+  .phone-frame {
+    border-radius: 32px;
+  }
+
+  .phone-status-bar {
+    padding-top: var(--sds-space-800);
+  }
+}
+
+@media (max-height: 500px) {
+  .phone-frame {
+    border-radius: 24px;
+  }
+
+  .phone-status-bar {
+    padding-top: var(--sds-space-400);
+    padding-bottom: var(--sds-space-100);
+  }
+}
+
+.phone-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sds-space-300) var(--sds-space-600);
+  padding-top: var(--sds-space-1200);
+  font-size: var(--sds-type-caption);
+  font-weight: var(--sds-weight-semibold);
+  color: var(--sds-text-primary);
+  flex-shrink: 0;
+}
+
+.status-icons {
+  display: flex;
+  gap: var(--sds-space-200);
+  font-size: 10px;
+}
+
+#app {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+
+/* ============================================
+   Screen System
+   ============================================ */
+
+.screen {
+  display: none;
+  padding: var(--sds-space-600);
+  min-height: 100%;
+  opacity: 0;
+  transition: opacity var(--sds-duration-normal) var(--sds-ease);
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+}
+
+
+/* ============================================
+   Utility Components
+   ============================================ */
+
+/* Card */
+.sds-card {
+  background: var(--sds-bg-card);
+  border: 1px solid var(--sds-border-subtle);
+  border-radius: var(--sds-radius-lg);
+  padding: var(--sds-space-400);
+}
+
+/* Buttons */
+.sds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sds-space-200);
+  border: none;
+  border-radius: var(--sds-radius-md);
+  font-family: var(--sds-font-sans);
+  font-size: var(--sds-type-body);
+  font-weight: var(--sds-weight-semibold);
+  line-height: var(--sds-leading-snug);
+  padding: var(--sds-space-300) var(--sds-space-500);
+  cursor: pointer;
+  transition: background var(--sds-duration-fast) var(--sds-ease),
+              border-color var(--sds-duration-fast) var(--sds-ease);
+  text-decoration: none;
+  width: 100%;
+}
+
+.sds-btn--primary {
+  background: var(--sds-interactive-primary);
+  color: var(--sds-text-on-primary);
+}
+
+.sds-btn--primary:hover {
+  background: var(--sds-interactive-primary-hover);
+}
+
+.sds-btn--primary:active {
+  background: var(--sds-interactive-primary-active);
+}
+
+.sds-btn--primary:disabled {
+  background: var(--sds-text-disabled);
+  cursor: not-allowed;
+}
+
+.sds-btn--secondary {
+  background: var(--sds-bg-card);
+  color: var(--sds-text-primary);
+  border: 1px solid var(--sds-border-strong);
+}
+
+.sds-btn--secondary:hover {
+  background: var(--sds-bg-subtle);
+}
+
+.sds-btn--ghost {
+  background: transparent;
+  color: var(--sds-text-link);
+  padding: var(--sds-space-200) var(--sds-space-300);
+  width: auto;
+}
+
+.sds-btn--ghost:hover {
+  background: var(--sds-bg-subtle);
+}
+
+
+/* ============================================
+   Typography Helpers
+   ============================================ */
+
+.text-display {
+  font-size: var(--sds-type-display);
+  font-weight: var(--sds-weight-bold);
+  line-height: var(--sds-leading-tight);
+  letter-spacing: -0.01em;
+}
+
+.text-heading {
+  font-size: var(--sds-type-heading);
+  font-weight: var(--sds-weight-semibold);
+  line-height: var(--sds-leading-tight);
+}
+
+.text-subheading {
+  font-size: var(--sds-type-subheading);
+  font-weight: var(--sds-weight-semibold);
+  line-height: var(--sds-leading-snug);
+}
+
+.text-body {
+  font-size: var(--sds-type-body);
+  line-height: var(--sds-leading-normal);
+}
+
+.text-label {
+  font-size: var(--sds-type-label);
+  color: var(--sds-text-secondary);
+  line-height: var(--sds-leading-snug);
+}
+
+.text-caption {
+  font-size: var(--sds-type-caption);
+  color: var(--sds-text-tertiary);
+  line-height: var(--sds-leading-snug);
+}
+
+.text-overline {
+  font-size: var(--sds-type-overline);
+  font-weight: var(--sds-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--sds-text-tertiary);
+}
